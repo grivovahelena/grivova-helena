@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helena Gřivová</title>
+  <meta name="description" content="Helena Gřivová — učitelka 1. stupně a speciální pedagožka. Tvořím, propojuji, inspiruji. Výuka, speciální pedagogika, výukové materiály a AI ve školství.">
+  <meta property="og:title" content="Helena Gřivová">
+  <meta property="og:description" content="Učitelka 1. stupně a speciální pedagožka. Tvořím • Propojuji • Inspiruji.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== Paleta „Přírodní klid" ========== */
+    :root {
+      --krem: #F4F7F1;       /* pozadí */
+      --zelena-svetla: #DDE7D6;
+      --zelena-tlumena: #A8C5B0;
+      --zelena-stredni: #6D8F7E;
+      --zelena-tmava: #3F5F56;  /* text a nadpisy */
+      --jantar-jemny: #FBEAD2;
+      --jantar-svetly: #F2C384;
+      --jantar: #E08A2E;        /* akcent */
+      --jantar-tlacitko: #C2761F;
+      --jantar-text: #9A5A14;   /* jantarový text a odkazy */
+      --stin: 0 6px 24px rgba(63, 95, 86, 0.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--zelena-tmava);
+      background: var(--krem);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--zelena-tmava); }
+
+    a { color: var(--jantar-text); text-decoration: none; transition: color .25s ease; }
+    a:hover { color: var(--jantar-tlacitko); }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ========== Navigace ========== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(244, 247, 241, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--zelena-svetla);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--zelena-tmava);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--jantar); }
+    .nav-links { display: flex; gap: 26px; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 0.92rem; color: var(--zelena-tmava);
+      letter-spacing: 0.04em; text-transform: uppercase; font-weight: 400;
+      border-bottom: 2px solid transparent; padding-bottom: 2px;
+    }
+    .nav-links a:hover { color: var(--jantar-text); border-bottom-color: var(--jantar-svetly); }
+
+    /* ========== Hero ========== */
+    header.hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex; align-items: center;
+      padding: 120px 0 80px;
+      background: linear-gradient(180deg, var(--krem) 0%, var(--zelena-svetla) 100%);
+      overflow: hidden;
+    }
+    .hero-blob {
+      position: absolute; top: -140px; right: -160px; width: 560px; height: 560px;
+      opacity: 0.55; pointer-events: none;
+    }
+    .hero-blob-2 {
+      position: absolute; bottom: -180px; left: -140px; width: 420px; height: 420px;
+      opacity: 0.4; pointer-events: none;
+    }
+    .hero-leaf {
+      position: absolute; top: 22%; right: 12%; width: 130px; opacity: 0.75;
+      pointer-events: none;
+      animation: sway 7s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5deg); }
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 720px; }
+    .hero-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic;
+      color: var(--zelena-stredni);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.4rem);
+      font-weight: 700; line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: italic; color: var(--zelena-stredni); }
+    .hero-sub {
+      font-size: 1.15rem; letter-spacing: 0.06em;
+      color: var(--zelena-tmava); margin-bottom: 26px;
+    }
+    .hero-sub .dot { color: var(--jantar); padding: 0 8px; }
+    .tagline {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 500;
+      color: var(--jantar-text);
+      border-top: 1px solid var(--zelena-tlumena);
+      border-bottom: 1px solid var(--zelena-tlumena);
+      padding: 12px 6px;
+      letter-spacing: 0.05em;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      z-index: 2; color: var(--zelena-stredni); font-size: 0.85rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .hero-scroll::after {
+      content: ''; width: 1px; height: 36px;
+      background: linear-gradient(var(--zelena-stredni), transparent);
+      animation: drop 2s ease-in-out infinite;
+    }
+    @keyframes drop {
+      0% { transform: scaleY(0); transform-origin: top; }
+      60% { transform: scaleY(1); transform-origin: top; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+
+    /* ========== Sekce obecně ========== */
+    section { padding: 90px 0; position: relative; }
+    .section-kicker {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1.2rem;
+      color: var(--jantar-text); margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 14px; position: relative; display: inline-block;
+    }
+    .section-title::after {
+      content: ''; display: block; width: 56px; height: 3px;
+      background: var(--jantar); margin-top: 12px; border-radius: 2px;
+    }
+
+    /* ========== O mně ========== */
+    #o-mne { background: var(--krem); }
+    .about-grid {
+      display: grid; grid-template-columns: 340px 1fr;
+      gap: 56px; align-items: center;
+    }
+    .about-photo-frame { position: relative; justify-self: center; }
+    .about-photo-frame::before {
+      content: ''; position: absolute; inset: -16px -16px 16px 16px;
+      background: var(--zelena-tlumena);
+      border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+      z-index: 0;
+    }
+    .about-photo {
+      position: relative; z-index: 1;
+      width: 300px; height: 370px; object-fit: cover;
+      border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+      box-shadow: var(--stin);
+      display: block;
+    }
+    .about-monogram {
+      position: relative; z-index: 1;
+      width: 300px; height: 370px;
+      border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+      background: linear-gradient(160deg, var(--zelena-svetla), var(--zelena-tlumena));
+      box-shadow: var(--stin);
+      display: none; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; color: var(--zelena-tmava);
+    }
+    .about-text p { margin-bottom: 16px; }
+    .about-text .lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; line-height: 1.5;
+      color: var(--zelena-stredni);
+    }
+    .about-values {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+    }
+    .about-values span {
+      background: var(--jantar-jemny); color: var(--zelena-tmava);
+      font-size: 0.88rem; padding: 6px 16px; border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ========== Čemu se věnuji ========== */
+    #cemu-se-venuji { background: var(--zelena-svetla); }
+    #cemu-se-venuji .section-head { text-align: center; margin-bottom: 50px; }
+    #cemu-se-venuji .section-title::after { margin-left: auto; margin-right: auto; }
+    .cards {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    }
+    .card {
+      background: var(--krem);
+      border: 1px solid var(--zelena-tlumena);
+      border-radius: 18px;
+      padding: 30px 24px;
+      box-shadow: var(--stin);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(63, 95, 86, 0.16); }
+    .card-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--jantar-jemny);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .card-icon svg { width: 28px; height: 28px; stroke: var(--jantar); fill: none; stroke-width: 1.8; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+    .card p { font-size: 0.95rem; color: var(--zelena-tmava); }
+
+    /* ========== Kontakt ========== */
+    #kontakt {
+      background: var(--zelena-tmava);
+      color: var(--krem);
+      text-align: center;
+    }
+    #kontakt .section-kicker { color: var(--jantar-svetly); }
+    #kontakt .section-title { color: var(--krem); }
+    #kontakt .section-title::after { margin-left: auto; margin-right: auto; }
+    #kontakt p { max-width: 560px; margin: 0 auto 30px; color: var(--zelena-svetla); }
+    .contact-mail {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+      color: var(--krem);
+      background: var(--jantar-tlacitko);
+      padding: 14px 34px; border-radius: 999px;
+      font-weight: 700;
+      transition: transform .25s ease, background .25s ease;
+    }
+    .contact-mail:hover { background: var(--jantar); color: var(--krem); transform: translateY(-3px); }
+    .contact-links { margin-top: 28px; display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; }
+    .contact-links a {
+      color: var(--zelena-svetla); font-size: 0.95rem;
+      letter-spacing: 0.05em; border-bottom: 1px solid var(--zelena-stredni);
+      padding-bottom: 2px;
+    }
+    .contact-links a:hover { color: var(--jantar-svetly); border-bottom-color: var(--jantar-svetly); }
+
+    /* ========== Patička ========== */
+    footer {
+      background: var(--zelena-tmava);
+      border-top: 1px solid var(--zelena-stredni);
+      text-align: center;
+      padding: 26px 24px;
+      font-size: 0.88rem;
+      color: var(--zelena-tlumena);
+    }
+    footer .leaf { color: var(--jantar); }
+
+    /* ========== Animace při scrollu ========== */
+    .reveal {
+      opacity: 0; transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal:nth-child(2) { transition-delay: .1s; }
+    .reveal:nth-child(3) { transition-delay: .2s; }
+    .reveal:nth-child(4) { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-leaf, .hero-scroll::after { animation: none; }
+    }
+
+    /* ========== Responzivita ========== */
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 44px; }
+      .about-text { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .hero-leaf { display: none; }
+      .about-photo, .about-monogram { width: 240px; height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigace -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Helena Gřivová<span>.</span></div>
+      <ul class="nav-links">
+        <li><a href="#o-mne">O mně</a></li>
+        <li><a href="#cemu-se-venuji">Čemu se věnuji</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="uvod">
+    <svg class="hero-blob" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#A8C5B0" d="M45.7,-58.8C58.9,-49.7,69.2,-35.4,73.4,-19.3C77.6,-3.2,75.7,14.7,67.6,28.9C59.5,43.1,45.2,53.6,29.8,60.3C14.4,67,-2.1,69.9,-18.3,66.4C-34.5,62.9,-50.3,53,-60.2,38.9C-70.1,24.8,-74.1,6.5,-70.7,-9.9C-67.3,-26.3,-56.5,-40.8,-43.2,-49.9C-29.9,-59,-14.9,-62.7,0.7,-63.6C16.4,-64.4,32.6,-67.9,45.7,-58.8Z" transform="translate(100 100)"/>
+    </svg>
+    <svg class="hero-blob-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path fill="#DDE7D6" d="M39.5,-51.2C52.4,-42.9,64.9,-32.3,69.4,-18.8C73.9,-5.3,70.3,11.1,62.4,24.5C54.6,37.9,42.4,48.3,28.6,55.4C14.8,62.6,-0.7,66.4,-16.1,63.6C-31.4,60.8,-46.7,51.3,-56.5,37.9C-66.3,24.4,-70.6,6.9,-67.7,-9C-64.9,-24.9,-54.9,-39.2,-42.1,-47.6C-29.3,-56,-14.6,-58.5,-0.3,-58.1C14,-57.8,26.6,-59.5,39.5,-51.2Z" transform="translate(100 100)"/>
+    </svg>
+    <svg class="hero-leaf" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M50 5 C 85 40, 85 90, 50 135 C 15 90, 15 40, 50 5 Z" fill="#6D8F7E" opacity="0.85"/>
+      <path d="M50 15 L 50 125 M50 45 L 30 60 M50 45 L 70 60 M50 75 L 28 92 M50 75 L 72 92" stroke="#F4F7F1" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="wrap">
+      <div class="hero-content">
+        <p class="hero-kicker reveal">Vítejte na mé stránce</p>
+        <h1 class="reveal">Helena <em>Gřivová</em></h1>
+        <p class="hero-sub reveal">učitelka 1. stupně <span class="dot">·</span> speciální pedagožka</p>
+        <p class="tagline reveal">Tvořím&nbsp;•&nbsp;Propojuji&nbsp;•&nbsp;Inspiruji</p>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#o-mne">dále</a>
+  </header>
+
+  <!-- O mně -->
+  <section id="o-mne">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-photo-frame reveal">
+          <!-- Nahrajte vedle index.html soubor foto.jpg — pokud chybí, zobrazí se monogram -->
+          <img class="about-photo" src="foto.jpg" alt="Helena Gřivová" onerror="this.style.display='none'; document.getElementById('monogram').style.display='flex';">
+          <div class="about-monogram" id="monogram" aria-hidden="true">HG</div>
+        </div>
+        <div class="about-text">
+          <p class="section-kicker reveal">Kdo jsem</p>
+          <h2 class="section-title reveal">O mně</h2>
+          <p class="lead reveal">Věřím, že důležité je pochopit, ne jen odříkat — a že společně to má vždycky větší smysl.</p>
+          <p class="reveal">Učím na 1. stupni základní školy a každý den znovu objevuji, kolik radosti se vejde do jedné třídy. Jako speciální pedagožka pomáhám dětem, které potřebují jinou cestu k učení — protože každé dítě má svůj potenciál, jen k němu vede jiná pěšinka.</p>
+          <p class="reveal">Moje profesní cesta mě zavedla i k roli zástupkyně ředitele, díky které vidím školu nejen z pohledu třídy, ale i jako živý organismus, který potřebuje péči, řád a laskavost zároveň. Nejvíc mě ale baví to, co zůstává stejné: tvořit, propojovat lidi a nápady a hledat smysl v každodenní školní realitě.</p>
+          <p class="reveal">Ráda zkouším nové metody — formativní hodnocení, kritické myšlení i umělou inteligenci ve výuce. Ne kvůli novotám samotným, ale proto, že dobré nástroje uvolňují ruce i hlavu pro to podstatné: děti.</p>
+          <div class="about-values reveal">
+            <span>klid</span><span>důvěra</span><span>tvořivost</span><span>propojení</span><span>smysl</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Čemu se věnuji -->
+  <section id="cemu-se-venuji">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-kicker reveal">Moje čtyři světy</p>
+        <h2 class="section-title reveal">Čemu se věnuji</h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Výuka na 1. stupni</h3>
+          <p>Čtení, psaní, počítání — ale hlavně radost z objevování. Stavím hodiny tak, aby děti rozuměly, ne jen opakovaly.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21c-4.5-2.5-8-5.5-8-10a8 8 0 0 1 16 0c0 4.5-3.5 7.5-8 10Z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="11" r="3"/></svg>
+          </div>
+          <h3>Speciální pedagogika</h3>
+          <p>Podpora dětí se speciálními vzdělávacími potřebami. Hledám cesty, po kterých může jít každé dítě svým tempem.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5"/></svg>
+          </div>
+          <h3>Tvorba výukových materiálů</h3>
+          <p>Pracovní listy, výukové cíle, sebehodnocení i celé aplikace. Materiály, které šetří čas učitelům a dávají smysl dětem.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" stroke-linejoin="round"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15Z" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>AI ve školství</h3>
+          <p>Zkoumám, jak může umělá inteligence pomáhat učitelům — od příprav po komunikaci. Prakticky, střízlivě, s rozmyslem.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt">
+    <div class="wrap">
+      <p class="section-kicker reveal">Zůstaňme v kontaktu</p>
+      <h2 class="section-title reveal">Kontakt</h2>
+      <p class="reveal">Chcete se na něco zeptat, sdílet zkušenost ze třídy nebo probrat spolupráci? Napište mi — ráda odpovím.</p>
+      <a class="contact-mail reveal" href="mailto:h.grivova@gmail.com">h.grivova@gmail.com</a>
+      <div class="contact-links reveal">
+        <!-- Doplňte adresu svého LinkedIn profilu -->
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Patička -->
+  <footer>
+    <p><span class="leaf">❦</span> Helena Gřivová · <span id="rok">2026</span></p>
+  </footer>
+
+  <script>
+    // Aktuální rok v patičce
+    document.getElementById('rok').textContent = new Date().getFullYear();
+
+    // Jemné animace při scrollu (IntersectionObserver)
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
